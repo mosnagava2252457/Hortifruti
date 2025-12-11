@@ -1,0 +1,10 @@
+[
+  { "id": "alface", "name": "Alface", "price": 2.5 },
+  { "id": "tomate", "name": "Tomate", "price": 4.0 },
+  { "id": "cebola", "name": "Cebola", "price": 3.0 },
+  { "id": "batata", "name": "Batata", "price": 2.8 },
+  { "id": "cenoura", "name": "Cenoura", "price": 3.5 },
+  { "id": "banana", "name": "Banana", "price": 1.8 },
+  { "id": "maca", "name": "Maçã", "price": 2.2 },
+  { "id": "laranja", "name": "Laranja", "price": 2.0 }
+]
