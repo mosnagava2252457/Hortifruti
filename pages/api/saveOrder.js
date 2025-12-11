@@ -16,17 +16,18 @@ export default async function handler(req, res){
 
       // Insert order
       const { data: orderData, error: orderError } = await supabase.from('orders').insert([{ total }]).select().single()
-      if(orderError) throw orderError
+      if(orderError) throw new Error(orderError.message || JSON.stringify(orderError))
 
-      const order_id = orderData.id
-      const itemsToInsert = items.map(i => ({ order_id, product_id: i.id, product_name: i.name, qty: i.qty, price: i.price || i.lineTotal / (i.qty || 1), line_total: i.lineTotal }))
+      const order_id = orderData?.id
+      const itemsToInsert = items.map(i => ({ order_id, product_id: i.id, product_name: i.name, qty: i.qty, price: i.price ?? (i.qty ? Number((i.lineTotal / i.qty).toFixed(2)) : 0), line_total: i.lineTotal }))
       const { error: itemsError } = await supabase.from('order_items').insert(itemsToInsert)
-      if(itemsError) throw itemsError
+      if(itemsError) throw new Error(itemsError.message || JSON.stringify(itemsError))
 
       return res.status(200).json({ ok: true, order: orderData })
     }catch(err){
+      const msg = err?.message || (typeof err === 'object' ? JSON.stringify(err) : String(err))
       console.error('Supabase error:', err)
-      return res.status(500).json({ error: 'Erro salvando no Supabase: ' + String(err) })
+      return res.status(500).json({ error: 'Erro salvando no Supabase: ' + msg })
     }
   }
 
